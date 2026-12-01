@@ -1,10 +1,10 @@
 {
-    "version": "3.5.1",
+    "version": "4.0.0",
     "description": "A modern launcher for downloading, installing, and running apps from GitHub and GitLab releases.",
     "homepage": "https://quiverlauncher.com/",
     "license": "MIT",
-    "url": "https://github.com/tgeorgiadis/quiver-launcher/releases/download/v3.5.1/QuiverLauncher-win-Portable.zip",
-    "hash": "a19bf3abcfa044acea7bbea80088da02cfe2453c3dd6f8da038912d7a7ede6ef",
+    "url": "https://github.com/tgeorgiadis/quiver-launcher/releases/download/v4.0.0/QuiverLauncher-win-Portable.zip",
+    "hash": "6be31779ea9bdfd6001c084dd62e039f87d72ad068c1477513828bd1c115471b",
     "pre_install": [
         "ensure \"$persist_dir\" | Out-Null",
         "Get-ChildItem \"$persist_dir\\*\" -Include 'apps.json', 'settings.json' | Where-Object { $_.Length -gt 0 } | Copy-Item -Destination \"$dir\" -Force -ErrorAction SilentlyContinue"
@@ -20,13 +20,9 @@
         "Cache"
     ],
     "uninstaller": {
-        "script": [
-            "Get-ChildItem \"$dir\\*\" -Include 'apps.json', 'settings.json' | Where-Object { $_.Length -gt 0 } | Copy-Item -Destination \"$persist_dir\" -Force -ErrorAction SilentlyContinue"
-        ]
+        "script": "Get-ChildItem \"$dir\\*\" -Include 'apps.json', 'settings.json' | Where-Object { $_.Length -gt 0 } | Copy-Item -Destination \"$persist_dir\" -Force -ErrorAction SilentlyContinue"
     },
-    "post_uninstall": [
-        "Get-ChildItem \"$dir\\*\" -Include 'apps.json', 'settings.json' | Where-Object { $_.Length -gt 0 } | Copy-Item -Destination \"$persist_dir\" -Force -ErrorAction SilentlyContinue"
-    ],
+    "post_uninstall": "Get-ChildItem \"$dir\\*\" -Include 'apps.json', 'settings.json' | Where-Object { $_.Length -gt 0 } | Copy-Item -Destination \"$persist_dir\" -Force -ErrorAction SilentlyContinue",
     "checkver": {
         "github": "https://github.com/tgeorgiadis/quiver-launcher"
     },
